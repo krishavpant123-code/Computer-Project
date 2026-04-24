@@ -1,0 +1,241 @@
+/* style.css - Krishav's Kitchen */
+
+/* Import a nice font from Google */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Open+Sans:wght@400;600&display=swap');
+
+/* Basic reset so everything looks consistent */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Open Sans', sans-serif;
+  background-color: #fdf6ec;
+  color: #4a3728;
+}
+
+/* ---- HEADER ---- */
+
+header {
+  background-color: #7a4f3a;
+  padding: 20px;
+  text-align: center;
+}
+
+header h1 {
+  font-family: 'Merriweather', serif;
+  color: #fdf6ec;
+  font-size: 2rem;
+}
+
+header p {
+  color: #e8d5c0;
+  font-size: 0.9rem;
+  margin-top: 5px;
+}
+
+/* ---- FOOTER ---- */
+
+footer {
+  background-color: #7a4f3a;
+  color: #e8d5c0;
+  text-align: center;
+  padding: 20px;
+  margin-top: 60px;
+  font-size: 0.85rem;
+}
+
+/* ---- HOME PAGE - RECIPE GRID ---- */
+
+.page-title {
+  text-align: center;
+  margin: 40px 20px 10px;
+  font-family: 'Merriweather', serif;
+  font-size: 1.5rem;
+  color: #5c3d2e;
+}
+
+.page-subtitle {
+  text-align: center;
+  color: #9a7a60;
+  margin-bottom: 35px;
+  font-size: 0.95rem;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* The last two cards sit in a row centered below */
+.cards-grid .card:nth-child(4) {
+  grid-column: 1 / 2;
+  margin-left: auto;
+  width: 100%;
+}
+
+.cards-grid .card:nth-child(5) {
+  grid-column: 2 / 3;
+  margin-right: auto;
+  width: 100%;
+}
+
+/* ---- RECIPE CARD ---- */
+
+.card {
+  background-color: #fff9f2;
+  border-radius: 12px;
+  box-shadow: 0 3px 12px rgba(100, 60, 30, 0.1);
+  overflow: hidden;
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(100, 60, 30, 0.18);
+}
+
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  font-family: 'Merriweather', serif;
+  font-size: 1rem;
+  color: #5c3d2e;
+  margin-bottom: 6px;
+}
+
+.card-info p {
+  font-size: 0.85rem;
+  color: #8a6a55;
+  line-height: 1.5;
+}
+
+/* ---- RECIPE PAGE ---- */
+
+.recipe-page {
+  max-width: 750px;
+  margin: 0 auto;
+  padding: 30px 20px 60px;
+}
+
+/* Back button */
+.back-btn {
+  display: inline-block;
+  background-color: #e8d5c0;
+  color: #5c3d2e;
+  text-decoration: none;
+  padding: 8px 18px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 25px;
+  transition: background-color 0.2s;
+}
+
+.back-btn:hover {
+  background-color: #d4b896;
+}
+
+/* Recipe title */
+.recipe-page h1 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.8rem;
+  color: #5c3d2e;
+  margin-bottom: 20px;
+}
+
+/* Big image at top */
+.recipe-page .recipe-img {
+  width: 100%;
+  height: 320px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 30px;
+  box-shadow: 0 4px 14px rgba(100, 60, 30, 0.15);
+}
+
+/* Section headings like "Ingredients" and "Instructions" */
+.recipe-page h2 {
+  font-family: 'Merriweather', serif;
+  font-size: 1.2rem;
+  color: #7a4f3a;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid #e8d5c0;
+}
+
+/* Ingredients list */
+.recipe-page ul {
+  list-style: none;
+  margin-bottom: 30px;
+}
+
+.recipe-page ul li {
+  padding: 6px 0;
+  font-size: 0.95rem;
+  color: #5c3d2e;
+  border-bottom: 1px dashed #e8d5c0;
+}
+
+.recipe-page ul li::before {
+  content: "• ";
+  color: #c0714a;
+}
+
+/* Step-by-step instructions */
+.recipe-page ol {
+  padding-left: 20px;
+  margin-bottom: 35px;
+}
+
+.recipe-page ol li {
+  padding: 8px 0;
+  font-size: 0.95rem;
+  color: #5c3d2e;
+  line-height: 1.65;
+}
+
+/* ---- RESPONSIVE - works on smaller screens ---- */
+
+@media (max-width: 700px) {
+  .cards-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cards-grid .card:nth-child(4),
+  .cards-grid .card:nth-child(5) {
+    grid-column: auto;
+    margin: 0;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .recipe-page .recipe-img {
+    height: 220px;
+  }
+}
